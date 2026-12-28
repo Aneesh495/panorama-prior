@@ -12,7 +12,7 @@ from .records import require
 from .scale import Scale
 from .storage import atomic, digest, load, save
 
-VERSION = "prior.model.v2"
+VERSION = "prior.model.v3"
 
 
 @dataclass

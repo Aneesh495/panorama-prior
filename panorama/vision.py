@@ -20,6 +20,35 @@ def zones(signal):
     return signal.reshape(4, 16, 4, 24).mean((1, 3)).ravel()
 
 
+def direction_features(rgb):
+    # Use twice the central difference of summed integer channels. A
+    # diagonal edge must land in the same bin on every CPU, including
+    # when atan2 would differ by one ulp at an octant boundary.
+    light = np.rint(rgb * 255).astype(np.int32).sum(axis=2)
+    h, v = np.gradient(light)
+    h = (2 * h).astype(np.int32)
+    v = (2 * v).astype(np.int32)
+    x, y = np.abs(v), np.abs(h)
+    # Octants are half-open, starting at -pi. At the negative axis
+    # a zero vertical component has the same orientation as +pi.
+    indices = np.select(
+        [
+            (h < 0) & (v < 0) & (x > y),
+            (h < 0) & (v < 0),
+            (h < 0) & (v >= 0) & (x < y),
+            (h < 0) & (v >= 0),
+            (h >= 0) & (v >= 0) & (x > y),
+            (h >= 0) & (v >= 0),
+            (h >= 0) & (v < 0) & (x < y),
+        ],
+        [0, 1, 2, 3, 4, 5, 6],
+        default=7,
+    )
+    weights = np.sqrt((h * h + v * v).astype(np.float64))
+    counts = np.bincount(indices.ravel(), weights.ravel(), minlength=8)
+    return counts / (weights.sum() + 1e-8)
+
+
 def cues(rgb):
     r, g, b = rgb.transpose(2, 0, 1)
     light = rgb.mean(axis=2)
@@ -35,11 +64,7 @@ def cues(rgb):
     yellow = (r > 0.45) & (g > 0.33) & (b + 0.13 < g)
     lines = (road | yellow) * (np.abs(h) + np.abs(v))
     lines[:32] = 0
-    orientation = np.arctan2(h, v)
-    weights = np.hypot(h, v)
-    direction = np.histogram(orientation, bins=8, range=(-np.pi, np.pi), weights=weights)[0] / (
-        weights.sum() + 1e-8
-    )
+    direction = direction_features(rgb)
     return np.concatenate(
         [
             zones(green),
