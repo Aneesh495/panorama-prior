@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panorama-prior"
+version = "0.1.0rc1"
+description = "An offline street-level geolocation research bench"
+requires-python = ">=3.12,<3.15"
+dependencies = ["numpy==2.5.4", "pillow==12.3.0"]
+
+[project.scripts]
+panorama = "panorama.cli:main"
+
+[tool.setuptools]
+packages = ["panorama"]
+
+[tool.setuptools.package-data]
+panorama = ["web/*", "data/*", "data/pixels/*", "data/model/*"]
+
+[tool.ruff]
+line-length = 100
