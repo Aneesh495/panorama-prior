@@ -14,11 +14,23 @@ class Cohort:
     places: list
 
     @classmethod
-    def select(cls, corpus, regional=False):
+    def select(cls, corpus, regional=False, shifted=False):
+        require(not (shifted and regional), "conflicting cohorts")
         groups = [
             [r for r in corpus.splits[s] if not regional or CONTINENTS[r.country] == "Europe"]
             for s in ("train", "calibration", "test")
         ]
+        if shifted:
+            # Keep the frozen split assignment. Hold out a capture domain and
+            # a compass sector jointly, without using either as a model input.
+            def withheld(row):
+                return row.domain == "other" or 225 <= row.heading < 315
+
+            train = [r for r in groups[0] if not withheld(r)]
+            countries = {r.country for r in train}
+            calibration = [r for r in groups[1] if not withheld(r) and r.country in countries]
+            test = [r for r in groups[2] if r.domain == "other" and 225 <= r.heading < 315]
+            groups = [train, calibration, test]
         places = support(groups[0])
         require(
             all(groups)
