@@ -34,7 +34,7 @@ def bindings(corpus):
 
 
 def fit_one(corpus, features, index, mode, seed):
-    cohort = Cohort.select(corpus, mode == "europe")
+    cohort = Cohort.select(corpus, mode == "europe", mode == "shift")
     train_batch = features.take(cohort.views(index, cohort.train))
     validation = features.take(cohort.views(index, cohort.calibration))
     net, scale, meta = train(train_batch, cohort, mode, seed)
@@ -68,7 +68,7 @@ def restore(path, corpus):
         path.stat().st_size <= 4_000_000 and meta["checkpoint"] == digest(path),
         "checkpoint digest mismatch",
     )
-    cohort = Cohort.select(corpus, meta["mode"] == "europe")
+    cohort = Cohort.select(corpus, meta["mode"] == "europe", meta["mode"] == "shift")
     require(meta["support"] == [asdict(p) for p in cohort.places], "checkpoint support mismatch")
     net = Network(cohort.places, meta["mode"], meta["seed"])
     require(fingerprint(net.weights) == meta["initial"], "wrong initialization")

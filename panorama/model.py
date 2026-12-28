@@ -5,7 +5,7 @@ import numpy as np
 from .partition import Tree
 from .records import require
 
-MODES = ("full", "visual", "cues", "flat", "europe")
+MODES = ("full", "visual", "cues", "flat", "europe", "shift")
 
 
 class Network:
@@ -17,7 +17,7 @@ class Network:
         width = (
             32 * 12
             + (108 if mode != "visual" else 0)
-            + (36 if mode in ("full", "flat", "europe") else 0)
+            + (36 if mode in ("full", "flat", "europe", "shift") else 0)
         )
         self.weights = {}
         for key, inputs, units in (
@@ -35,7 +35,7 @@ class Network:
         parts = [pooled.mean((2, 4)).reshape(batch.size, -1)]
         if self.mode != "visual":
             parts.append(batch.cues)
-        if self.mode in ("full", "flat", "europe"):
+        if self.mode in ("full", "flat", "europe", "shift"):
             parts.append(batch.text)
         return np.concatenate(parts, axis=1), embedded
 

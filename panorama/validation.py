@@ -35,7 +35,7 @@ def verify_runs(corpus, data):
     require(set(data["results"]) == keys, "missing benchmark")
     total = 0
     for name, run in data["results"].items():
-        cohort = Cohort.select(corpus, name.startswith("europe-"))
+        cohort = Cohort.select(corpus, name.startswith("europe-"), name.startswith("shift-"))
         rows = run["rows"]
         for row, capture in zip(rows, cohort.test, strict=True):
             judge(capture, row, 1)

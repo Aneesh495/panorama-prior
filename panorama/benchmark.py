@@ -58,14 +58,20 @@ def benchmark(corpus=None, model_dir=DATA / "model"):
     results = {}
     global_set = Cohort.select(corpus)
     regional = Cohort.select(corpus, True)
+    shifted = Cohort.select(corpus, shifted=True)
     for mode, seed, path in paths(model_dir):
         model = restore(path, corpus)
-        cohort = regional if mode == "europe" else global_set
+        cohort = {"europe": regional, "shift": shifted}.get(mode, global_set)
         run = evaluate_model(cohort, batch, index, model)
         run.update(checkpoint=digest(path), provenance=model.meta)
         if mode == "full":
             run["europe_comparison"] = report(
                 [row for row in run["rows"] if row["id"] in {r.id for r in regional.test}]
+            )["overall"]
+        if mode == "shift":
+            base = results[f"full-{seed}"]["rows"]
+            run["global_comparison"] = report(
+                [row for row in base if row["id"] in {r.id for r in shifted.test}]
             )["overall"]
         results[f"{mode}-{seed}"] = run
     train = batch.take(global_set.views(index, global_set.train))

@@ -9,6 +9,7 @@ from .game import Game
 from .geo import Point, evaluate
 from .inference import Predictor
 from .ingest import ingest
+from .model import MODES
 from .pixels import read, street
 from .project import view
 from .records import require
@@ -28,9 +29,7 @@ def parser():
     manual.add_argument("images", nargs="+", type=Path)
     manual.add_argument("--ocr", action="store_true")
     manual.add_argument("--yaw", type=float, nargs="+")
-    manual.add_argument(
-        "--mode", choices=["visual", "full", "europe", "cues", "flat"], default="full"
-    )
+    manual.add_argument("--mode", choices=MODES, default="full")
     imp = sub.add_parser("ingest")
     for name in ("source", "manifest", "dest"):
         imp.add_argument(name, type=Path)

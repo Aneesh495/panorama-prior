@@ -6,6 +6,7 @@ from .checkpoint import restore
 from .corpus import DATA
 from .features import Batch, text_features
 from .fit import SEEDS
+from .model import MODES
 from .ocr import WIDTH, recognize
 from .predict import Atlas, fuse
 from .records import require
@@ -19,7 +20,7 @@ class Observation:
 
 class Predictor:
     def __init__(self, corpus, mode="full", model_dir=DATA / "model"):
-        require(mode in ("full", "visual", "cues", "flat", "europe"), "unsupported model")
+        require(mode in MODES, "unsupported model")
         self.models = [restore(model_dir / f"{mode}-{seed}.npz", corpus) for seed in SEEDS]
         self.atlas = Atlas(self.models[0].net.tree.places)
         self.mode = mode

@@ -12,7 +12,8 @@ def reproduce(folder):
     corpus = Corpus()
     require(not folder.exists(), "use a fresh training destination")
     train_all(folder, corpus)
-    for _, _, path in paths(folder):
+    checkpoints = list(paths(folder))
+    for _, _, path in checkpoints:
         ref = restore(DATA / "model" / path.name, corpus)
         actual = restore(path, corpus)
         for key in (
@@ -25,7 +26,7 @@ def reproduce(folder):
             "calibration_losses",
         ):
             require(equivalent(actual.meta[key], ref.meta[key]), f"{path.name} {key} differs")
-    print("Verified 15 training trajectories")
+    print(f"Verified {len(checkpoints)} training trajectories")
 
 
 if __name__ == "__main__":
