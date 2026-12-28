@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panorama Prior | Offline atlas</title>
+<link rel="stylesheet" href="/atlas.css">
+<script defer src="/map.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>Panorama Prior</div>
+    <nav aria-label="Mode">
+      <button id="play" aria-pressed="true">Challenge</button>
+      <button id="history" aria-pressed="false">Replay</button>
+      <button id="upload" aria-pressed="false">Own image</button>
+    </nav>
+    <div class="offline">Offline atlas</div>
+  </div>
+</header>
+<main>
+  <aside id="notice" role="alert" hidden></aside>
+  <section id="replays" hidden>
+    <h2>Saved rounds</h2>
+    <div id="log"></div>
+    <label class="file">Open replay <input type="file" id="read" accept=".json"></label>
+  </section>
+  <section id="import" hidden>
+    <h2>Estimate a location</h2>
+    <label class="file">Choose one or two photos <input type="file" id="files" accept="image/jpeg,image/png,image/webp" multiple></label>
+    <p>Use images you have permission to analyze. Processing runs locally with OCR disabled.</p>
+  </section>
+  <div id="board">
+    <div class="topline">
+      <h1 id="title">Street challenge</h1>
+      <div id="progress"></div>
+    </div>
+    <div class="workspace">
+      <section class="panel photo">
+        <div class="toolbar"><h2>Street view</h2><div id="views"></div></div>
+        <div class="frame"><img id="street" alt="Street-level scene for this round"></div>
+        <div class="credit" id="credit"></div>
+        <div class="model">
+          <div class="toolbar"><h2>Model estimate</h2><span id="status"></span></div>
+          <div class="stats">
+            <div><span>Top country</span><strong id="country"></strong></div>
+            <div><span>80% radius</span><strong id="radius"></strong></div>
+            <div><span>Within 250 km</span><strong id="near"></strong></div>
+          </div>
+          <div id="ranks"></div>
+        </div>
+      </section>
+      <section class="panel atlas">
+        <div class="toolbar"><h2>Probability map</h2>
+          <div class="actions"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="reset">World</button></div>
+        </div>
+        <div class="mapslot">
+          <canvas id="map" tabindex="0" aria-label="World map. Click to place a pin. Arrow keys move the pin."></canvas>
+          <div class="legend"><span class="swatch mass"></span>Cell mass <span class="swatch modelpin"></span>Model <span class="swatch userpin"></span>You <span id="truthlegend" hidden>◆ Actual</span></div>
+        </div>
+        <div id="detail" role="status"></div>
+        <form id="coords">
+          <label>Latitude<input type="number" step="any" id="lat" min="-90" max="90" required></label>
+          <label>Longitude<input type="number" step="any" id="lon" min="-180" max="180" required></label>
+          <button class="primary" id="submit">Lock guess</button>
+        </form>
+        <div id="result" hidden>
+          <h2 id="destination"></h2>
+          <div id="score"></div>
+          <div class="actions"><button id="save">Save replay</button><button class="primary" id="next">Next round</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>
