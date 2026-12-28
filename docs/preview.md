@@ -1,4 +1,4 @@
-# Panorama Prior 0.1.0 preview 3
+# Panorama Prior 0.1.0 preview 4
 
 Source revision `{{revision}}`.
 
@@ -6,7 +6,7 @@ This release contains an offline street-level geolocation bench, a 51-round map 
 
 ## Changes since preview 1
 
-Preview 1 reproduced on its Linux runner but failed replay on macOS because the decoded inputs differed. This build ships the exact 96 × 64 RGB observations and binds them to the original image hashes and model checkpoints. The checksum manifest now excludes hidden build files. The second candidate revealed a remaining difference when gradients fell exactly on an orientation boundary. Preview 3 uses integer comparisons for those bins, with retrained weights and a descriptor regression check.
+Preview 1 reproduced on its Linux runner but failed replay on macOS because the decoded inputs differed. This build ships the exact 96 × 64 RGB observations and binds them to the original image hashes and model checkpoints. The checksum manifest now excludes hidden build files. The second candidate revealed a remaining difference when gradients fell exactly on an orientation boundary. Preview 3 uses integer comparisons for those bins, with retrained weights and a descriptor regression check. Preview 4 applies the same floating-point comparison rules to recomputed summaries and individual outcomes. The extra tamper check rejects a modified median.
 
 ## Run
 
@@ -14,7 +14,7 @@ Download the wheel and install it in a fresh Python 3.14 environment.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install panorama_prior-0.1.0rc3-py3-none-any.whl
+.venv/bin/python -m pip install panorama_prior-0.1.0rc4-py3-none-any.whl
 .venv/bin/panorama audit
 .venv/bin/panorama serve
 ```
@@ -45,4 +45,4 @@ unzip acceptance.zip
 .venv/bin/panorama replay browser/replay.json
 ```
 
-The verifier independently recomputes scoring, checks model probabilities, reruns inference and rejects eight modified evidence cases with refreshed hashes.
+The verifier independently recomputes scoring, checks model probabilities, reruns inference and rejects nine modified evidence cases with refreshed hashes.

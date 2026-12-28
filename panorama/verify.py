@@ -85,6 +85,8 @@ def mutate(name, record):
         record["results"]["full-17"]["provenance"]["steps"] += 1
     elif name == "mass":
         record["results"]["visual-41"]["rows"][0]["prediction"]["candidates"][0]["mass"] += 0.01
+    elif name == "aggregate":
+        record["results"]["flat-41"]["metrics"]["overall"]["median_km"] += 1
     elif name == "receipt":
         record["geoguessr"]["receipts"] = [
             {"mode": "private", "host": "simulated", "finished": True}
@@ -106,6 +108,7 @@ def controls(folder):
         "steps": "benchmark",
         "mass": "benchmark",
         "receipt": "scope",
+        "aggregate": "benchmark",
         "counter": "execution",
         "resources": "execution",
         "split": "benchmark",

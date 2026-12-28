@@ -11,6 +11,6 @@ make verify
 
 [The oracle](../../panorama/oracle.py) uses unit-vector chord lengths to independently check the Haversine results. It recomputes country probabilities, conditional masses, expected utility, the 80% radius and abstention. [Validation](../../panorama/validation.py) also checks the exact reference rows, training counters and tournament order.
 
-[Verification](../../panorama/verify.py) reruns inference, then tests eight changes to the recorded evidence. Each control modifies a copy and recomputes its hashes. A fake target receipt, wrong pixel, changed score, incorrect step count, changed mass, invalid resource report, altered counter and false label must all fail. A plain checksum mismatch would be insufficient evidence for these tests.
+[Verification](../../panorama/verify.py) reruns inference, then tests nine changes to the recorded evidence. Each control modifies a copy and recomputes its hashes. A fake target receipt, wrong pixel, changed score, incorrect step count, changed mass, invalid resource report, altered counter, changed aggregate and false label must all fail. A plain checksum mismatch would be insufficient evidence for these tests.
 
 Use a new `RUN` directory for another capture. A failed run cannot overwrite an existing bundle. The hosted manifest binds the release files, while the internal manifest binds the installed package and its experiment.

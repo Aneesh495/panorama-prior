@@ -4,6 +4,7 @@ from statistics import median
 from .analysis import comparisons
 from .checkpoint import restore
 from .cohort import Cohort
+from .compare import equivalent
 from .corpus import DATA
 from .fit import BATCH_SIZE, EPOCHS, SEEDS
 from .metrics import report
@@ -49,7 +50,7 @@ def verify_runs(corpus, data):
         for row, capture in zip(rows, cohort.test, strict=True):
             judge(capture, row, 1)
             total += 1
-        require(run["metrics"] == report(rows), "aggregate mismatch")
+        require(equivalent(report(rows), run["metrics"]), "aggregate mismatch")
         close(run["metrics"]["overall"]["median_km"], median(r["km"] for r in rows))
         if name in ("prior", "retrieval"):
             continue
@@ -64,15 +65,21 @@ def verify_runs(corpus, data):
         )
         pairs = [r for r in cohort.test if len(r.pixels) == 2]
         paired_ids = {r.id for r in pairs}
-        require(run["pair_metrics"] == report(run["paired"])["overall"], "paired metrics mismatch")
         require(
-            run["single_on_pairs"] == report([r for r in rows if r["id"] in paired_ids])["overall"],
+            equivalent(report(run["paired"])["overall"], run["pair_metrics"]),
+            "paired metrics mismatch",
+        )
+        require(
+            equivalent(
+                report([r for r in rows if r["id"] in paired_ids])["overall"],
+                run["single_on_pairs"],
+            ),
             "paired subset mismatch",
         )
         for row, capture in zip(run["paired"], pairs, strict=True):
             judge(capture, row, 2)
             total += 1
-    require(data["comparisons"] == comparisons(data["results"]), "comparison mismatch")
+    require(equivalent(comparisons(data["results"]), data["comparisons"]), "comparison mismatch")
     return total
 
 
