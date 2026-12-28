@@ -1,0 +1,12 @@
+digraph "Source license" {
+  graph [rankdir=LR, bgcolor="#f7f9f5", pad=0.25, nodesep=0.3, ranksep=0.45, dpi=128]
+  node [shape=box, style="rounded,filled", fillcolor="#e4efeb", color="#327568", fontname="Helvetica", fontsize=12, margin="0.17,0.13", fontcolor="#173a36"]
+  edge [color="#438477", arrowsize=0.7, penwidth=1.5]
+  n0 [label="KartaView API"]
+  n1 [label="Public + blurred"]
+  n2 [label="Contributor + sequence"]
+  n3 [label="Ledger and credits"]
+  n0 [fillcolor="#d2e6de"]
+  n3 [fillcolor="#ffd9bd", color="#bf652a"]
+  n0 -> n1 -> n2 -> n3
+}

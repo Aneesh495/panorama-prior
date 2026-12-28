@@ -1,0 +1,13 @@
+digraph "Scoring and replay" {
+  graph [rankdir=LR, bgcolor="#f7f9f5", pad=0.25, nodesep=0.3, ranksep=0.45, dpi=128]
+  node [shape=box, style="rounded,filled", fillcolor="#e4efeb", color="#327568", fontname="Helvetica", fontsize=12, margin="0.17,0.13", fontcolor="#173a36"]
+  edge [color="#438477", arrowsize=0.7, penwidth=1.5]
+  n0 [label="Pixel hashes"]
+  n1 [label="Posterior"]
+  n2 [label="Expected points"]
+  n3 [label="Guess + actual"]
+  n4 [label="Verified replay"]
+  n0 [fillcolor="#d2e6de"]
+  n4 [fillcolor="#ffd9bd", color="#bf652a"]
+  n0 -> n1 -> n2 -> n3 -> n4
+}

@@ -1,0 +1,13 @@
+digraph "Panorama geometry" {
+  graph [rankdir=LR, bgcolor="#f7f9f5", pad=0.25, nodesep=0.3, ranksep=0.45, dpi=128]
+  node [shape=box, style="rounded,filled", fillcolor="#e4efeb", color="#327568", fontname="Helvetica", fontsize=12, margin="0.17,0.13", fontcolor="#173a36"]
+  edge [color="#438477", arrowsize=0.7, penwidth=1.5]
+  n0 [label="Spherical raster"]
+  n1 [label="Camera rays"]
+  n2 [label="Wrap longitude"]
+  n3 [label="Bilinear sampling"]
+  n4 [label="Two views"]
+  n0 [fillcolor="#d2e6de"]
+  n4 [fillcolor="#ffd9bd", color="#bf652a"]
+  n0 -> n1 -> n2 -> n3 -> n4
+}
