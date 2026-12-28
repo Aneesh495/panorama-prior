@@ -10,7 +10,8 @@ The model operates on an 800 × 450 framed RGB image. The CLI accepts one or two
 
 - `prior.ingest.v1` lists source SHA-256, capture ID, city and split. Put each source in `raw/ID.jpg`, its metadata in `raw/ID.json` and sequence metadata in `meta/sSEQUENCE.json`. The import tool validates paths, hashes and flags before publishing the rendered dataset. The published corpus also requires a rights file and an OCR inventory.
 - `prior.corpus.v1` contains the frozen geotags and view hashes. The map comes from the public-domain Natural Earth release recorded in `borders.json`. The imagery source policy is `kartaview.cc-by-sa-4.0.v1`. See [attribution](../panorama/data/ATTRIBUTION.md).
-- `prior.model.v1` includes the model mode, seed, scale, geographic support, optimizer trace, calibration, model digest and input bindings. The NPZ is loaded with pickle disabled. Expect a JSON and NPZ pair for every mode and seed.
+- `prior.rgb.v1` fixes the 96 × 64 RGB input for each original view. The row order follows the ledger. Each row has 18,432 bytes in `views.rgb`, with the corresponding source and row digests in `views.json`.
+- `prior.model.v2` includes the model mode, seed, scale, geographic support, optimizer trace, calibration, model digest and input bindings. The NPZ is loaded with pickle disabled. Expect a JSON and NPZ pair for every mode and seed.
 - `atlas.round.v1` binds the versioned rules, corpus, observed views, model's distribution, point guess and truth. The scorer accepts latitudes from −90 to 90 and longitudes from −180 to 180.
 - `prior.evidence.v1` binds the inputs and output inventory. `prior.benchmark.v2` groups individual outcomes by model, country, city, geographic cell, domain and heading. `scope.json` records separate standalone and blocked integration rows.
 

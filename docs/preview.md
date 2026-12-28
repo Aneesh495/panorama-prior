@@ -1,8 +1,12 @@
-# Panorama Prior 0.1.0 preview 1
+# Panorama Prior 0.1.0 preview 2
 
 Source revision `{{revision}}`.
 
 This release contains an offline street-level geolocation bench, a 51-round map challenge, 18 trained checkpoints and the licensed imagery needed to replay the experiments. The browser uses a local server and requires no external map tiles.
+
+## Changes since preview 1
+
+Preview 1 reproduced on its Linux runner but failed replay on macOS because the decoded inputs differed. This build ships the exact 96 × 64 RGB observations and binds them to the original image hashes and model checkpoints. The checksum manifest now excludes hidden build files. The first preview remains available for comparison.
 
 ## Run
 
@@ -10,7 +14,7 @@ Download the wheel and install it in a fresh Python 3.14 environment.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install panorama_prior-0.1.0rc1-py3-none-any.whl
+.venv/bin/python -m pip install panorama_prior-0.1.0rc2-py3-none-any.whl
 .venv/bin/panorama audit
 .venv/bin/panorama serve
 ```

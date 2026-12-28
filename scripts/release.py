@@ -71,7 +71,21 @@ def stage(output, revision):
         (output / "release-notes.md").write_text(
             (root / "docs/preview.md").read_text().replace("{{revision}}", revision)
         )
-    sums = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(output.iterdir()))
+    assets = [p for p in sorted(output.iterdir()) if not p.name.startswith(".")]
+    require(
+        {p.name for p in assets}
+        == {
+            wheel.name,
+            "acceptance.zip",
+            "challenge.png",
+            "mobile.png",
+            "pair.png",
+            "result.png",
+            "release-notes.md",
+        },
+        "unexpected asset inventory",
+    )
+    sums = "".join(f"{digest(p)}  {p.name}\n" for p in assets)
     (output / "SHA256SUMS").write_text(sums)
     print(sums)
 
