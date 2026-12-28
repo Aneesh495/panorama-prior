@@ -39,6 +39,12 @@ def parser():
     for name in ("benchmark", "tournament"):
         cmd = sub.add_parser(name)
         cmd.add_argument("out", type=Path)
+    for name in ("acceptance", "verify"):
+        job = sub.add_parser(name)
+        job.add_argument("folder", type=Path)
+        job.add_argument("--revision", default="local")
+        if name == "verify":
+            job.add_argument("--controls", action="store_true")
     replay = sub.add_parser("replay")
     replay.add_argument("path", type=Path)
     return root
@@ -49,6 +55,17 @@ def command(a):
         return evaluate(Point(*a.guess), Point(*a.truth))
     if a.task == "ingest":
         return ingest(a.source, a.manifest, a.dest)
+    if a.task == "acceptance":
+        from .evidence import capture
+
+        return capture(a.folder, a.revision)
+    if a.task == "verify":
+        from .verify import controls, verify
+
+        results = verify(a.folder, a.revision)
+        if a.controls:
+            results["controls"] = controls(a.folder)
+        return results
     corpus = Corpus()
     if a.task == "serve":
         from .server import serve
