@@ -36,7 +36,7 @@ class Batch:
     @classmethod
     def from_images(cls, images, words):
         tokens, cues = zip(*(describe(image) for image in images), strict=True)
-        return cls(np.stack(tokens), np.stack(cues), np.stack(words))
+        return cls(np.stack(tokens), np.stack(cues), np.stack(list(words)))
 
     def take(self, index):
         return Batch(self.tokens[index], self.cues[index], self.text[index])
