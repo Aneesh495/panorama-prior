@@ -1,4 +1,4 @@
-# Panorama Prior 0.1.0 preview 2
+# Panorama Prior 0.1.0 preview 3
 
 Source revision `{{revision}}`.
 
@@ -6,7 +6,7 @@ This release contains an offline street-level geolocation bench, a 51-round map 
 
 ## Changes since preview 1
 
-Preview 1 reproduced on its Linux runner but failed replay on macOS because the decoded inputs differed. This build ships the exact 96 × 64 RGB observations and binds them to the original image hashes and model checkpoints. The checksum manifest now excludes hidden build files. The first preview remains available for comparison.
+Preview 1 reproduced on its Linux runner but failed replay on macOS because the decoded inputs differed. This build ships the exact 96 × 64 RGB observations and binds them to the original image hashes and model checkpoints. The checksum manifest now excludes hidden build files. The second candidate revealed a remaining difference when gradients fell exactly on an orientation boundary. Preview 3 uses integer comparisons for those bins, with retrained weights and a descriptor regression check.
 
 ## Run
 
@@ -14,7 +14,7 @@ Download the wheel and install it in a fresh Python 3.14 environment.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install panorama_prior-0.1.0rc2-py3-none-any.whl
+.venv/bin/python -m pip install panorama_prior-0.1.0rc3-py3-none-any.whl
 .venv/bin/panorama audit
 .venv/bin/panorama serve
 ```
@@ -23,7 +23,7 @@ Open http://127.0.0.1:8740/ in a browser. Round 4 supports a second view. The sc
 
 ## Results
 
-The full model scored 21.6% to 23.5% country accuracy across three seeds, with a median error of about 5,494 km. The training-frequency prior scored 19.6% and 449 km. On the ten paired captures, country accuracy dropped from 10% to 0% with the second view. The three-seed ensemble earned 93,025 points out of 255,000, with 11 correct countries and 49 abstention flags.
+The full model scored 21.6% to 23.5% country accuracy across three seeds, with a median error of 5,494 to 5,507 km. The training-frequency prior scored 19.6% and 449 km. On the ten paired captures, country accuracy dropped from 10% to 0% with the second view. The three-seed ensemble earned 93,025 points out of 255,000, with 11 correct countries and 49 abstention flags.
 
 The separate domain and orientation experiment withheld west-facing scenes and the other upload domain from fitting and calibration. Its 19-scene subset yielded 3, 4 and 3 correct countries. These are small, correlated samples from a single provider.
 

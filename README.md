@@ -33,7 +33,7 @@ The frozen corpus contains 231 captures from 37 cities, 50 contributors and 51 s
 
 There are 143 training, 37 calibration and 51 test captures. City, equal-area cell, date, contributor and sequence groups are disjoint. The closest pair across splits is 34.17 km apart. The minimum cross-split 64-bit perceptual hash distance is 10. These checks cannot remove all shared visual styles or camera artifacts.
 
-[The input raster](panorama/raster.py) stores each 96 × 64 RGB observation in a fixed order with its source hash. This avoids platform differences in JPEG decoding. The [encoder](panorama/model.py) learns spatial patch filters from random weights. The [probability tree](panorama/partition.py) factors mass into continent, country and equal-area cell, following the broad classification approach of [PlaNet](https://arxiv.org/abs/1602.05314). The full model combines image features, geometric and color proxies, and confidence-weighted character statistics. Camera metadata and labels stay in the evaluator. It supports 21 occupied training cells. Country probability is a marginal over those cells. The dark pin maximizes expected points over training medoids.
+[The input raster](panorama/raster.py) stores each 96 × 64 RGB observation in a fixed order with its source hash. This avoids platform differences in JPEG decoding. The orientation histogram uses integer gradients to resolve edges that fall exactly on a bin boundary. The [encoder](panorama/model.py) learns spatial patch filters from random weights. The [probability tree](panorama/partition.py) factors mass into continent, country and equal-area cell, following the broad classification approach of [PlaNet](https://arxiv.org/abs/1602.05314). The full model combines image features, geometric and color proxies, and confidence-weighted character statistics. Camera metadata and labels stay in the evaluator. It supports 21 occupied training cells. Country probability is a marginal over those cells. The dark pin maximizes expected points over training medoids.
 
 The [Atlas rules](panorama/geo.py) award the nearest integer to 5000 × exp(−distance in km / 1200). Distance uses a sphere of radius 6371.0088 km. A prediction is flagged if its top country has less than 40% mass or if its hidden vector exceeds the calibration novelty cutoff.
 
@@ -44,12 +44,12 @@ Single-view runs use seeds 17, 41 and 89. Values are the observed range across s
 | Method | Test captures | Country accuracy | Median km | P90 km | Coverage |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Training prior | 51 | 19.6% | 449 | 16,043 | 0% |
-| Retrieval | 51 | 21.6% | 5,531 | 16,635 | 70.6% |
+| Retrieval | 51 | 21.6% | 5,265 | 16,496 | 70.6% |
 | Visual only | 51 | 29.4–31.4% | 485–5,494 | 16,043 | 0% |
-| Visual + cues | 51 | 15.7–23.5% | 5,494–5,507 | 16,043 | 2.0–13.7% |
-| Full with OCR | 51 | 21.6–23.5% | 5,494 | 16,043–16,240 | 0–11.8% |
+| Visual + cues | 51 | 17.6–23.5% | 5,494–5,507 | 16,043 | 2.0–13.7% |
+| Full with OCR | 51 | 21.6–23.5% | 5,494–5,507 | 16,043–16,240 | 0–11.8% |
 | Flat classifier | 51 | 11.8–27.5% | 485–591 | 16,043 | 0–2.0% |
-| Europe only | 26 | 3.8% | 168–187 | 476–490 | 34.6–38.5% |
+| Europe only | 26 | 3.8% | 166–187 | 476–490 | 3.8–38.5% |
 | Domain and heading holdout | 19 | 15.8–21.1% | 439–506 | 10,611–14,486 | 15.8–21.1% |
 
 The full model had 7.0–11.6 percentage points of expected calibration error. The visual-only models had higher country accuracy but flagged every prediction. Additional views reduced accuracy from one correct country in ten to zero for all three seeds. Median distance improved for two seeds and worsened for one. These ten scenes come from just Ghent and Rio de Janeiro.
