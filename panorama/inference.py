@@ -54,7 +54,7 @@ class Gallery:
         self.cache = {}
 
     def observe(self, keys):
-        views = [Observation(self.corpus.pixels(k), self.text[k]) for k in keys]
+        views = [Observation(self.corpus.model_image(k), self.text[k]) for k in keys]
         return self.predictor.predict(views)
 
     def guess(self, row, count):

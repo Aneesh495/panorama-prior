@@ -37,7 +37,8 @@ def sources():
         str(p.relative_to(PACKAGE)): digest(p)
         for p in sorted(PACKAGE.rglob("*"))
         if p.is_file()
-        and p.suffix in {".py", ".html", ".css", ".js", ".md", ".txt", ".json", ".jpg", ".npz"}
+        and p.suffix
+        in {".py", ".html", ".css", ".js", ".md", ".txt", ".json", ".jpg", ".npz", ".rgb"}
     }
 
 

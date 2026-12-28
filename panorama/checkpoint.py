@@ -12,7 +12,7 @@ from .records import require
 from .scale import Scale
 from .storage import atomic, digest, load, save
 
-VERSION = "prior.model.v1"
+VERSION = "prior.model.v2"
 
 
 @dataclass
@@ -30,7 +30,12 @@ class Fitted:
 
 
 def bindings(corpus):
-    return {"ledger": corpus.audit["ledger_sha256"], "ocr": digest(corpus.path / "ocr.json")}
+    return {
+        "ledger": corpus.audit["ledger_sha256"],
+        "ocr": digest(corpus.path / "ocr.json"),
+        "rgb": corpus.audit["sources"]["views.rgb"],
+        "views": corpus.audit["sources"]["views.json"],
+    }
 
 
 def fit_one(corpus, features, index, mode, seed):

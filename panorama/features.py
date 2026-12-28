@@ -49,5 +49,5 @@ class Batch:
 def extract(corpus):
     text = text_features(corpus)
     keys = [k for row in corpus.rows for k in row.pixels]
-    batch = Batch.from_images((corpus.pixels(k) for k in keys), (text[k] for k in keys))
+    batch = Batch.from_images((corpus.model_image(k) for k in keys), (text[k] for k in keys))
     return batch, {key: index for index, key in enumerate(keys)}

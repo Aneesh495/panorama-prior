@@ -3,9 +3,11 @@
 import numpy as np
 from PIL import Image
 
+from .raster import SIZE
+
 
 def raster(image):
-    return np.asarray(image.resize((96, 64), Image.Resampling.BILINEAR), dtype=np.float64) / 255
+    return np.asarray(image.resize(SIZE, Image.Resampling.BILINEAR), dtype=np.float64) / 255
 
 
 def patches(rgb):
