@@ -1,7 +1,7 @@
 import json
 import os
 from contextlib import contextmanager
-from hashlib import sha256
+from hashlib import file_digest, sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -14,7 +14,7 @@ def hash_bytes(data):
 
 def digest(path):
     with path.open("rb") as fd:
-        return __import__("hashlib").file_digest(fd, "sha256").hexdigest()
+        return file_digest(fd, "sha256").hexdigest()
 
 
 def canonical(obj):
