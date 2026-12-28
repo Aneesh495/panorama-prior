@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from .audit import audit
 from .pixels import encode, read, street
 from .project import view
-from .records import SCHEMA, Capture, require
+from .records import SCHEMA, Capture, capture_domain, require
 from .storage import digest, hash_bytes, load, save
 
 
@@ -27,8 +27,7 @@ def make_capture(raw, metadata, sequence, city, split, path):
         metadata["source"] in (metadata["imageLthUrl"], metadata["imageProcUrl"]),
         "wrong source variant",
     )
-    upload = sequence["uploadSource"]
-    domain = "Android" if upload == "Android" else "iOS" if upload.startswith("iPhone") else "other"
+    domain = capture_domain(sequence["uploadSource"])
     image = read(path)
     views = (
         [view(image, angle) for angle in (0, 135)]

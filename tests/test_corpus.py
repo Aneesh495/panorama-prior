@@ -21,3 +21,6 @@ class Dataset(unittest.TestCase):
         rows[0] = replace(rows[0], contributor="123")
         with self.assertRaises(ContractError):
             check_rights(self.data.path, rows)
+        rows[0] = replace(self.data.rows[0], domain="iOS")
+        with self.assertRaises(ContractError):
+            check_rights(self.data.path, rows)

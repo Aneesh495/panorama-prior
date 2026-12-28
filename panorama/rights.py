@@ -1,4 +1,4 @@
-from .records import LICENSE, POLICY, TERMS, require
+from .records import LICENSE, POLICY, TERMS, capture_domain, require
 from .storage import digest, load
 
 
@@ -38,6 +38,7 @@ def check_rights(root, rows):
             seq["userId"] == c.contributor and seq["countryCode"] == c.country,
             "missing attribution",
         )
+        require(c.domain == capture_domain(seq["uploadSource"]), "domain metadata mismatch")
         require(
             photo["source"] == c.source
             and c.source in (photo["imageLthUrl"], photo["imageProcUrl"]),

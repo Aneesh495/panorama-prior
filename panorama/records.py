@@ -26,6 +26,14 @@ CONTINENTS = {
 }
 
 
+def capture_domain(upload):
+    if upload == "Android":
+        return "Android"
+    if upload.startswith("iPhone"):
+        return "iOS"
+    return "other"
+
+
 class ContractError(ValueError):
     pass
 
