@@ -56,7 +56,9 @@ function render(next,record=null) {
   for(let i=0;i<count;i++) $("views").append(button("View "+(i+1),()=>showView(i)));
   if(!event&&!manual&&scene.available>count) $("views").append(button("Add second view",()=>action(async()=>{
     const paired=await request("/scene?round="+index+"&views=2");
+    const previous=map.marker;
     render(paired);showView(1);
+    if(previous) map.pick(previous);
   })));
   showView(0);
   const credit=$("credit");
@@ -142,7 +144,7 @@ $("read").onchange=()=>action(async()=>{
   if(!file||file.size>1e6) throw Error("Choose a round JSON file under 1 MB.");
   await replay(JSON.parse(await file.text()));
 });
-$("upload").onclick=()=>choose("upload");
+$("upload").onclick=()=>{choose("upload");$("files").value="";};
 $("files").onchange=()=>action(async()=>{
   const files=Array.from($("files").files);
   if(!files.length||files.length>2||files.some(f=>f.size>2e7)) throw Error("Choose one or two images under 20 MB each.");
