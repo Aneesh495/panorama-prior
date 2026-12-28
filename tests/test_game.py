@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from panorama.corpus import Corpus
@@ -12,7 +13,7 @@ class GameTest(unittest.TestCase):
         scene = game.scene(0)
         self.assertNotIn("truth", scene)
         event = game.submit(0, 1, Point(0, 0))
-        self.assertEqual(game.replay(event), event)
+        self.assertEqual(game.replay(json.loads(json.dumps(event))), event)
         event["result"]["points"] += 1
         with self.assertRaises(ContractError):
             game.replay(event)

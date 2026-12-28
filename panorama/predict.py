@@ -39,7 +39,7 @@ class Atlas:
                     "cell": p.region,
                     "lat": p.lat,
                     "lon": p.lon,
-                    "bounds": bounds(p.region),
+                    "bounds": list(bounds(p.region)),
                     "mass": float(mass[i]),
                     "conditional": float(mass[i] / probabilities[p.country])
                     if probabilities[p.country]
