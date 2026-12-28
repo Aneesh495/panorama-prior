@@ -4,6 +4,7 @@ from collections import defaultdict
 
 import numpy as np
 
+from .fit import SEEDS
 from .records import require
 
 
@@ -73,7 +74,7 @@ def selective(rows):
 
 def comparisons(results):
     output = {}
-    for seed in (17, 41, 89):
+    for seed in SEEDS:
         full = results[f"full-{seed}"]
         base = full["rows"]
         output[str(seed)] = {

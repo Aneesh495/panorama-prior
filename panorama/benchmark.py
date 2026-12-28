@@ -1,3 +1,4 @@
+from .analysis import comparisons
 from .baselines import prior, retrieve
 from .checkpoint import restore
 from .cohort import Cohort
@@ -86,4 +87,9 @@ def benchmark(corpus=None, model_dir=DATA / "model"):
             for row, dist in zip(global_set.test, mass, strict=True)
         ]
         results[method] = {"rows": rows, "metrics": report(rows)}
-    return {"schema": "prior.benchmark.v1", "audit": corpus.audit, "results": results}
+    return {
+        "schema": "prior.benchmark.v2",
+        "audit": corpus.audit,
+        "results": results,
+        "comparisons": comparisons(results),
+    }

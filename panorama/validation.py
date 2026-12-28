@@ -1,5 +1,7 @@
 from math import ceil
+from statistics import median
 
+from .analysis import comparisons
 from .checkpoint import restore
 from .cohort import Cohort
 from .corpus import DATA
@@ -29,10 +31,11 @@ def judge(capture, row, count):
 
 def verify_runs(corpus, data):
     require(
-        data["schema"] == "prior.benchmark.v1" and data["audit"] == corpus.audit, "wrong corpus"
+        data["schema"] == "prior.benchmark.v2" and data["audit"] == corpus.audit, "wrong corpus"
     )
     keys = {f"{mode}-{seed}" for mode in MODES for seed in SEEDS} | {"prior", "retrieval"}
     require(set(data["results"]) == keys, "missing benchmark")
+    require(data["comparisons"] == comparisons(data["results"]), "comparison mismatch")
     total = 0
     for name, run in data["results"].items():
         cohort = Cohort.select(corpus, name.startswith("europe-"), name.startswith("shift-"))
@@ -41,12 +44,7 @@ def verify_runs(corpus, data):
             judge(capture, row, 1)
             total += 1
         require(run["metrics"] == report(rows), "aggregate mismatch")
-        close(
-            run["metrics"]["overall"]["median_km"],
-            sorted(r["km"] for r in rows)[len(rows) // 2]
-            if len(rows) % 2
-            else sum(sorted(r["km"] for r in rows)[len(rows) // 2 - 1 : len(rows) // 2 + 1]) / 2,
-        )
+        close(run["metrics"]["overall"]["median_km"], median(r["km"] for r in rows))
         if name in ("prior", "retrieval"):
             continue
         path = DATA / "model" / f"{name}.npz"
@@ -59,6 +57,12 @@ def verify_runs(corpus, data):
             "invalid training counters",
         )
         pairs = [r for r in cohort.test if len(r.pixels) == 2]
+        paired_ids = {r.id for r in pairs}
+        require(run["pair_metrics"] == report(run["paired"])["overall"], "paired metrics mismatch")
+        require(
+            run["single_on_pairs"] == report([r for r in rows if r["id"] in paired_ids])["overall"],
+            "paired subset mismatch",
+        )
         for row, capture in zip(run["paired"], pairs, strict=True):
             judge(capture, row, 2)
             total += 1
