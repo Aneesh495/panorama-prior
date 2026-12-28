@@ -33,4 +33,4 @@ def retrieve(cohort, train, query):
     labels = cohort.labels()
     mass = np.zeros((len(queries), len(cohort.places)))
     np.add.at(mass, (np.arange(len(queries))[:, None], labels[nearest]), weights)
-    return mass
+    return mass / mass.sum(axis=1, keepdims=True)
