@@ -23,6 +23,7 @@ def parser():
     check.add_argument("guess", nargs=2, type=float, metavar=("LAT", "LON"))
     check.add_argument("truth", nargs=2, type=float, metavar=("LAT", "LON"))
     sub.add_parser("audit")
+    sub.add_parser("serve").add_argument("--port", type=int, default=8740)
     manual = sub.add_parser("guess")
     manual.add_argument("images", nargs="+", type=Path)
     manual.add_argument("--ocr", action="store_true")
@@ -49,6 +50,13 @@ def command(a):
     if a.task == "ingest":
         return ingest(a.source, a.manifest, a.dest)
     corpus = Corpus()
+    if a.task == "serve":
+        from .server import serve
+
+        try:
+            serve(a.port, corpus)
+        except KeyboardInterrupt:
+            return {"status": "stopped"}
     if a.task == "audit":
         return corpus.audit
     if a.task == "train":
