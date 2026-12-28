@@ -1,3 +1,4 @@
+from math import isfinite
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
@@ -29,6 +30,32 @@ def verify(folder, revision=None, rerun=True):
     result = load(folder / "benchmark.json")
     total = verify_runs(corpus, result)
     execution = load(folder / "execution.json")
+    require(
+        set(execution)
+        == {
+            "python",
+            "numpy",
+            "pillow",
+            "system",
+            "machine",
+            "judgments",
+            "rounds",
+            "points",
+            "runtime_seconds",
+            "peak_rss_bytes",
+        },
+        "invalid execution schema",
+    )
+    require(
+        all(type(execution[k]) is int for k in ("judgments", "points", "rounds", "peak_rss_bytes")),
+        "invalid execution counters",
+    )
+    require(
+        0 < execution["peak_rss_bytes"] < 5_000_000_000
+        and isfinite(execution["runtime_seconds"])
+        and execution["runtime_seconds"] > 0,
+        "invalid resource report",
+    )
     require(
         execution["rounds"] == rounds
         and execution["judgments"] == total
@@ -62,6 +89,8 @@ def mutate(name, record):
         record["geoguessr"]["receipts"] = [
             {"mode": "private", "host": "simulated", "finished": True}
         ]
+    elif name == "resources":
+        record["peak_rss_bytes"] = -1
     elif name == "counter":
         record["rounds"] += 1
     elif name == "split":
@@ -78,6 +107,7 @@ def controls(folder):
         "mass": "benchmark",
         "receipt": "scope",
         "counter": "execution",
+        "resources": "execution",
         "split": "benchmark",
     }
     revision = load(folder / "manifest.json")["revision"]

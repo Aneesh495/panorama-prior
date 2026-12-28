@@ -23,6 +23,10 @@ def judge(capture, row, count):
         == (capture.country, capture.region, capture.city, capture.domain),
         "incorrect reference label",
     )
+    require(
+        row["orientation"] == str(int((capture.heading + 45) % 360 // 90) * 90),
+        "incorrect heading group",
+    )
     p = row["prediction"]
     require(row["correct"] == (p["country"] == capture.country), "incorrect accuracy label")
     check_mass(p)
@@ -35,7 +39,9 @@ def verify_runs(corpus, data):
     )
     keys = {f"{mode}-{seed}" for mode in MODES for seed in SEEDS} | {"prior", "retrieval"}
     require(set(data["results"]) == keys, "missing benchmark")
-    require(data["comparisons"] == comparisons(data["results"]), "comparison mismatch")
+    require(
+        set(data) == {"schema", "audit", "comparisons", "results"}, "unexpected benchmark field"
+    )
     total = 0
     for name, run in data["results"].items():
         cohort = Cohort.select(corpus, name.startswith("europe-"), name.startswith("shift-"))
@@ -66,6 +72,7 @@ def verify_runs(corpus, data):
         for row, capture in zip(run["paired"], pairs, strict=True):
             judge(capture, row, 2)
             total += 1
+    require(data["comparisons"] == comparisons(data["results"]), "comparison mismatch")
     return total
 
 
