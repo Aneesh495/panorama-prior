@@ -3,6 +3,7 @@ from shutil import copytree
 from tempfile import TemporaryDirectory
 
 from .benchmark import benchmark
+from .compare import equivalent
 from .corpus import Corpus
 from .evidence import FILES, SCOPE, manifest
 from .game import Game
@@ -35,9 +36,9 @@ def verify(folder, revision=None, rerun=True):
         "execution counters mismatch",
     )
     if rerun:
-        require(benchmark(corpus) == result, "benchmark inference mismatch")
+        require(equivalent(benchmark(corpus), result), "benchmark inference mismatch")
         require(
-            stress(corpus, result["results"]) == load(folder / "stress.json"),
+            equivalent(stress(corpus, result["results"]), load(folder / "stress.json")),
             "stress replay mismatch",
         )
     return {

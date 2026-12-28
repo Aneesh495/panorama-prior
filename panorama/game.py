@@ -2,6 +2,7 @@
 
 from dataclasses import asdict
 
+from .compare import equivalent
 from .geo import Point, evaluate
 from .inference import Gallery
 from .records import LICENSE, require
@@ -63,7 +64,7 @@ class Game:
         restored = self.submit(
             scene["index"], len(scene["pixels"]), Point(**event["guess"]), event["player"]
         )
-        require(restored == event, "replay mismatch")
+        require(equivalent(restored, event), "replay mismatch")
         return restored
 
     def tournament(self):
